@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact Manager</title>
+</head>
+<body>
+  <h2>Open the console to see contact information</h2>
+
+  <script>
+ 
+    let contact1 = {
+      name: "Alice Johnson",
+      phone: "9876543210",
+      email: "alice@example.com",
+
+     
+      getInfo: function() {
+        return "Name: " + this.name + ", Phone: " + this.phone + ", Email: " + this.email;
+      }
+    };
+
+    let contact2 = {
+      name: "Bob Smith",
+      phone: "9123456789",
+      email: "bob@example.com",
+
+      getInfo: function() {
+        return "Name: " + this.name + ", Phone: " + this.phone + ", Email: " + this.email;
+      }
+    };
+
+    function printContactInfo(contact) {
+      console.log(contact.getInfo());
+    }
+
+   
+    printContactInfo(contact1);
+    printContactInfo(contact2);
+  </script>
+</body>
+</html>

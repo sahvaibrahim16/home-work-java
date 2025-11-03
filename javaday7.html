@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Event Reminder Tool</title>
+</head>
+<body>
+  <h1>Event Reminder Tool</h1>
+
+  <label for="past-date">Enter a past date (e.g., your last birthday):</label><br>
+  <input type="date" id="past-date"><br><br>
+  <button onclick="showReminder()">Check Event Info</button>
+
+  <h2>Result:</h2>
+  <p id="event-details"></p>
+  <p id="years-passed"></p>
+  <p id="custom-message"></p>
+
+  <script>
+    function showReminder() {
+      const input = document.getElementById("past-date").value;
+      const dateElement = document.getElementById("event-details");
+      const yearsElement = document.getElementById("years-passed");
+      const messageElement = document.getElementById("custom-message");
+
+      if (!input) {
+        dateElement.textContent = "Please select a date.";
+        yearsElement.textContent = "";
+        messageElement.textContent = "";
+        return;
+      }
+
+      const eventDate = new Date(input);
+      const year = eventDate.getFullYear();
+      const monthName = eventDate.toLocaleString("default", { month: "long" });
+      const day = eventDate.getDate();
+
+      dateElement.textContent = `Selected date: ${day} ${monthName}, ${year}`;
+
+      const today = new Date();
+      let yearsPassed = today.getFullYear() - eventDate.getFullYear();
+
+      const hasFullYearPassed =
+        today.getMonth() > eventDate.getMonth() ||
+        (today.getMonth() === eventDate.getMonth() && today.getDate() >= eventDate.getDate());
+
+      if (!hasFullYearPassed) {
+        yearsPassed -= 1;
+      }
+
+      yearsElement.textContent = `Full years passed: ${yearsPassed}`;
+
+      const message = (today - eventDate >= 365 * 24 * 60 * 60 * 1000)
+        ? "It has been more than a year since that date."
+        : "It has been less than a year since that date.";
+
+      messageElement.textContent = message;
+    }
+  </script>
+</body>
+</html>

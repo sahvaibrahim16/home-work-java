@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Bio Cleaner</title>
+</head>
+<body>
+
+  <h2>User Bio Cleaner Tool</h2>
+  <button onclick="runCleaner()">Clean User Bio</button>
+
+  <script>
+    // 1. Create the userProfile object
+    const userProfile = {
+      username: "  CoolUser99  ",
+      bio: " I LOVE coding! JavaScript is Great!!! "
+    };
+
+    // 2. Define the cleaning function
+    function cleanUserBio(profile) {
+      // Trim and lowercase
+      const cleanedUsername = profile.username.trim().toLowerCase();
+      const cleanedBio = profile.bio.trim().toLowerCase().replace(/javascript/g, "JS");
+
+      // Count characters in the cleaned bio
+      const bioLength = cleanedBio.length;
+
+      // Return a new object with cleaned values
+      return {
+        username: cleanedUsername,
+        bio: cleanedBio,
+        bioLength: bioLength
+      };
+    }
+
+    // 3. Run the cleaning and log result
+    function runCleaner() {
+      const cleanedProfile = cleanUserBio(userProfile);
+      console.log("Cleaned User Profile:", cleanedProfile);
+    }
+  </script>
+
+</body>
+</html>
+

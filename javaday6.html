@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Result Dashboard</title>
+</head>
+<body>
+  <h1>Student Result Dashboard</h1>
+
+  <h2>All Students:</h2>
+  <ul id="all-students"></ul>
+
+  <h2>Students with Score > 60:</h2>
+  <ul id="high-scorers"></ul>
+
+  <h2>Total Score:</h2>
+  <p id="total-score"></p>
+
+  <h2>All Students Passed?</h2>
+  <p id="all-passed"></p>
+
+  <h2>Any Student Scored > 90?</h2>
+  <p id="has-topper"></p>
+
+  <h2>Sorted Results (High to Low):</h2>
+  <ul id="sorted-results"></ul>
+
+  <script>
+    
+    const students = [
+      { name: "Alice", score: 72 },
+      { name: "Bob", score: 65 },
+      { name: "Charlie", score: 30 },
+      { name: "David", score: 88 },
+      { name: "Eve", score: 95 }
+    ];
+
+    const allList = document.getElementById("all-students");
+    students.forEach(student => {
+      const li = document.createElement("li");
+      li.textContent = student.name;
+      allList.appendChild(li);
+    });
+
+   
+    const highScorers = students.filter(s => s.score > 60).map(s => s.name);
+    const highList = document.getElementById("high-scorers");
+    highScorers.forEach(name => {
+      const li = document.createElement("li");
+      li.textContent = name;
+      highList.appendChild(li);
+    });
+
+    
+    const total = students.reduce((sum, s) => sum + s.score, 0);
+    document.getElementById("total-score").textContent = total;
+
+   
+    const allPassed = students.every(s => s.score > 35);
+    document.getElementById("all-passed").textContent = allPassed ? "Yes ✅" : "No ❌";
+
+    const hasTopper = students.some(s => s.score > 90);
+    document.getElementById("has-topper").textContent = hasTopper ? "Yes 🌟" : "No";
+
+   
+    const sorted = [...students].sort((a, b) => b.score - a.score);
+    const sortedList = document.getElementById("sorted-results");
+    sorted.forEach(s => {
+      const li = document.createElement("li");
+      li.textContent = `${s.name} - ${s.score}`;
+      sortedList.appendChild(li);
+    });
+  </script>
+</body>
+</html>

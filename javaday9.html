@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Comment Filter</title>
+</head>
+<body>
+  <h2>Blog Comment Filter</h2>
+
+  <script>
+    function filterComment(comment) {
+      const bannedWords = /bad|ugly|stupid/gi;
+      const cleaned = comment.replace(bannedWords, "***");
+      const numberCount = (comment.match(/\d+/g) || []).length;
+      const capitalCount = (comment.match(/\b[A-Z][a-zA-Z]*/g) || []).length;
+      return `Cleaned Comment: ${cleaned}\nNumbers Found: ${numberCount}\nCapitalized Words: ${capitalCount}`;
+    }
+
+    const input = "I think this movie was BAD and 100% Stupid! But the Acting was Amazing and 3 actors were great.";
+    console.log(filterComment(input));
+  </script>
+</body>
+</html>

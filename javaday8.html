@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Number Guessing Game</title>
+</head>
+<body>
+  <h1>Guess the Number (1 to 5)</h1>
+  <button onclick="startGame()">Start Game</button>
+  <div id="output"></div>
+
+  <script>
+    function startGame() {
+      const correctNumber = 3;
+      let chances = 0;
+      let validGuesses = 0;
+      const outputDiv = document.getElementById("output");
+      outputDiv.innerHTML = ""; 
+
+      while (validGuesses < 5) {
+        let input = prompt("Enter a number between 1 and 5:");
+        let guess = parseInt(input);
+
+        if (guess < 1 || guess > 5 || isNaN(guess)) {
+          outputDiv.innerHTML += "<p>Invalid input</p>";
+          continue; 
+        }
+
+        validGuesses++; 
+
+       
+        let numberInWords = "";
+        switch (guess) {
+          case 1:
+            numberInWords = "One";
+            break;
+          case 2:
+            numberInWords = "Two";
+            break;
+          case 3:
+            numberInWords = "Three";
+            break;
+          case 4:
+            numberInWords = "Four";
+            break;
+          case 5:
+            numberInWords = "Five";
+            break;
+        }
+
+        outputDiv.innerHTML += `<p>You entered: ${numberInWords}</p>`;
+
+        
+        if (guess === correctNumber) {
+          outputDiv.innerHTML += "<p><strong>You guessed it right!</strong></p>";
+          break; 
+        } else {
+          outputDiv.innerHTML += "<p>Wrong guess. Try again.</p>";
+        }
+      }
+
+      if (validGuesses === 5 && guess !== correctNumber) {
+        outputDiv.innerHTML += "<p><strong>Game over</strong></p>";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Grocery Shop Calculator</title>
+</head>
+<body>
+  <h2>Open the browser console to see the output</h2>
+
+  <script>
+    
+    let item1Name = "Rice";
+    let item2Name = "Sugar";
+    let item3Name = "Wheat";
+
+    
+    let ricePrice = 60;     
+    let sugarPrice = 45;
+    let wheatPrice = 35;
+
+    
+    let riceQty = 2;
+    let sugarQty = 3;
+    let wheatQty = 5;
+
+    
+    let riceCost = ricePrice * riceQty;
+    let sugarCost = sugarPrice * sugarQty;
+    let wheatCost = wheatPrice * wheatQty;
+
+    
+    console.log(item1Name + " cost: ₹" + riceCost);
+    console.log(item2Name + " cost: ₹" + sugarCost);
+    console.log(item3Name + " cost: ₹" + wheatCost);
+
+    
+    let totalBill = riceCost + sugarCost + wheatCost;
+    console.log("Total bill: ₹" + totalBill);
+
+    riceQty = 4;
+    riceCost = ricePrice * riceQty;
+
+    
+    totalBill = riceCost + sugarCost + wheatCost;
+
+   
+    console.log("Updated " + item1Name + " quantity: " + riceQty + "kg");
+    console.log("Updated " + item1Name + " cost: ₹" + riceCost);
+    console.log("Updated total bill: ₹" + totalBill);
+  </script>
+</body>
+</html>

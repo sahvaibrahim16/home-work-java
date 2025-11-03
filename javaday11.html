@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User System</title>
+</head>
+<body style="font-family: Arial; margin: 30px;">
+  <h2>👤 Basic User System</h2>
+  <div id="output"></div>
+
+  <script>
+    class User {
+      constructor(name, age, email) {
+        this.name = name;
+        this.age = age;
+        this._email = email; 
+      }
+
+      
+      getName() {
+        return this.name;
+      }
+
+   
+      getAge() {
+        return this.age;
+      }
+
+
+      setEmail(newEmail) {
+        if (typeof newEmail === "string" && newEmail.includes("@")) {
+          this._email = newEmail;
+          console.log(`✅ Email updated to: ${newEmail}`);
+        } else {
+          console.log(`❌ Invalid email format: "${newEmail}"`);
+        }
+      }
+
+
+      getUserDetails() {
+        return `
+          <b>Name:</b> ${this.getName()} <br>
+          <b>Age:</b> ${this.getAge()} <br>
+          <b>Email:</b> ${this._email}
+        `;
+      }
+    }
+
+    
+    const user1 = new User("Sahva Ibrahim", 22, "sahva@gmail.com");
+
+    user1.setEmail("sahva@gmail.com");  
+    user1.setEmail("sahva123@gmail.com"); 
+
+    
+    document.getElementById("output").innerHTML = user1.getUserDetails();
+  </script>
+</body>
+</html>

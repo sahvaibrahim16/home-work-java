@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Feedback Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+    }
+
+    h2 {
+      color: #333;
+    }
+
+    form {
+      margin-bottom: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 8px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #confirmation {
+      color: green;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    #feedbackDisplay {
+      margin-top: 20px;
+      border-top: 1px solid #ccc;
+      padding-top: 15px;
+      font-size: 17px;
+      transition: color 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📝 Feedback Form</h2>
+
+  <form id="feedbackForm">
+    <label for="name">Your Name:</label><br>
+    <input type="text" id="name" required><br>
+
+    <label for="feedback">Your Feedback:</label><br>
+    <textarea id="feedback" rows="4" required></textarea><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div id="confirmation"></div>
+  <div id="feedbackDisplay"></div>
+
+  <script>
+    const form = document.getElementById("feedbackForm");
+    const confirmation = document.getElementById("confirmation");
+    const display = document.getElementById("feedbackDisplay");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); 
+
+      const name = document.getElementById("name").value;
+      const feedback = document.getElementById("feedback").value;
+
+     
+      display.innerHTML = `<p><strong>${name}</strong> says:</p><p>${feedback}</p>`;
+
+     
+      confirmation.textContent = "Thanks for your feedback!";
+      confirmation.style.display = "block";
+
+      
+      setTimeout(() => {
+        confirmation.textContent = "";
+      }, 5000);
+
+      form.reset();
+    });
+
+    
+    display.addEventListener("mouseover", () => {
+      display.style.color = "blue";
+    });
+
+    display.addEventListener("mouseout", () => {
+      display.style.color = "black";
+    });
+  </script>
+
+</body>
+</html>

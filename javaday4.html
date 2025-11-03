@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Result Generator</title>
+</head>
+<body>
+
+  <h1>Game Result Generator</h1>
+
+  <label for="scoreInput">Enter your score (e.g., "45"):</label>
+  <input type="text" id="scoreInput" placeholder="Enter score">
+  <button onclick="generateResult()">Generate Result</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    function generateResult() {
+      const output = document.getElementById("output");
+
+     
+      const mysteryLevel = Math.floor(Math.random() * 50) + 1;
+
+      
+      const userScoreStr = document.getElementById("scoreInput").value;
+      const userScore = Number(userScoreStr);  
+
+      
+      const difference = Math.abs(mysteryLevel - userScore);
+
+     
+      const sqrt = Math.sqrt(userScore);
+
+     
+      const pi = Math.PI;
+
+     
+      const implicitResult = "20" * 5;
+
+      
+      const highest = Math.max(10, 20, mysteryLevel);
+      const lowest = Math.min(10, 20, mysteryLevel);
+
+      
+      output.textContent = `
+Mystery Level: ${mysteryLevel}
+User Score (as number): ${userScore}
+Absolute Difference: ${difference}
+Square Root of Score: ${sqrt.toFixed(2)}
+Value of Pi: ${pi}
+"20" * 5 (implicit conversion): ${implicitResult}
+Highest of (10, 20, mystery level): ${highest}
+Lowest of (10, 20, mystery level): ${lowest}
+      `;
+    }
+  </script>
+
+</body>
+</html>

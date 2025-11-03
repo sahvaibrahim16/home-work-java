@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Feedback Checker</title>
+</head>
+<body>
+  <h2>User Feedback Check</h2>
+
+  <script>
+    const feedbackJSON = '{"name": "Sreya", "feedback": "Thank you for the help!"}';
+
+    const checkFeedback = () => {
+      try {
+        const data = JSON.parse(feedbackJSON);
+        const containsThank = /thank/i.test(data.feedback);
+        if (containsThank) {
+          console.log("Positive feedback received");
+        } else {
+          console.log("Feedback noted");
+        }
+      } catch (error) {
+        console.log("Error: Invalid JSON data");
+      }
+    };
+
+    checkFeedback();
+  </script>
+</body>
+</html>
